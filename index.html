@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barnaby's British Learning Adventure</title>
+    <!-- Tailwind CSS for vibrant, responsive UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Custom bouncy animation keyframes for kids' interaction */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite ease-in-out;
+        }
+        /* Tap feedback active states */
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-blue-100 via-pink-100 to-yellow-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Top Decorative Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-md border-b-4 border-yellow-400 p-4 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showScreen('welcome-screen')">
+                <span class="text-4xl animate-bounce-slow">🇬🇧</span>
+                <div>
+                    <h1 class="title-font text-2xl md:text-3xl text-indigo-600 tracking-wider">Barnaby's Adventure</h1>
+                    <p class="text-xs text-pink-500 font-bold tracking-widest uppercase">1st Grade Fun & Senses</p>
+                </div>
+            </div>
+            <!-- Star Counter -->
+            <div class="bg-yellow-400 border-2 border-yellow-500 text-yellow-950 font-bold px-4 py-2 rounded-full flex items-center gap-2 shadow-[0_4px_0_#b58900]">
+                <svg class="w-6 h-6 text-yellow-950 fill-current animate-pulse" viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                <span id="star-count" class="text-xl">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area with dynamic screens -->
+    <main class="max-w-5xl mx-auto p-4 w-full flex-grow flex flex-col justify-center items-center">
+
+        <!-- SCREEN 1: Welcome Screen -->
+        <section id="welcome-screen" class="w-full max-w-2xl bg-white/90 border-4 border-indigo-400 p-6 md:p-10 rounded-3xl shadow-2xl text-center space-y-6 transition-all duration-300">
+            <div class="relative inline-block">
+                <!-- Mascot Badger Face (Barnaby) using beautiful CSS/SVG -->
+                <div class="w-36 h-36 bg-slate-100 border-4 border-slate-700 rounded-full mx-auto relative overflow-hidden flex items-center justify-center shadow-lg">
+                    <!-- Left Striped Pattern -->
+                    <div class="absolute left-0 top-0 w-1/3 h-full bg-slate-800"></div>
+                    <!-- Right Striped Pattern -->
+                    <div class="absolute right-0 top-0 w-1/3 h-full bg-slate-800"></div>
+                    <!-- Face Details -->
+                    <div class="w-24 h-24 bg-white border-2 border-slate-300 rounded-full absolute bottom-2 flex items-center justify-center">
+                        <!-- Cheeks -->
+                        <div class="absolute left-2 w-4 h-4 bg-pink-300 rounded-full opacity-60"></div>
+                        <div class="absolute right-2 w-4 h-4 bg-pink-300 rounded-full opacity-60"></div>
+                        <!-- Eyes -->
+                        <div class="absolute top-6 left-6 w-3 h-3 bg-white rounded-full flex items-center justify-center border border-slate-900">
+                            <div class="w-1.5 h-1.5 bg-slate-900 rounded-full"></div>
+                        </div>
+                        <div class="absolute top-6 right-6 w-3 h-3 bg-white rounded-full flex items-center justify-center border border-slate-900">
+                            <div class="w-1.5 h-1.5 bg-slate-900 rounded-full"></div>
+                        </div>
+                        <!-- Nose & Smile -->
+                        <div class="absolute bottom-6 w-4 h-3 bg-slate-800 rounded-full"></div>
+                        <div class="absolute bottom-3 w-6 h-2 border-b-2 border-slate-800 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Mini Union Jack Badge -->
+                <span class="absolute -bottom-2 right-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full border-2 border-white font-bold shadow-md">UK Voice!</span>
+            </div>
+
+            <h2 class="title-font text-3xl md:text-5xl text-indigo-700 leading-snug">Hello, Young Explorer!</h2>
+            <p class="text-lg md:text-xl text-indigo-950 font-medium">
+                I'm Barnaby the Badger! Let's play some brilliant games to learn all about <span class="text-pink-500 font-bold underline decoration-wavy decoration-pink-300">our senses</span> and <span class="text-indigo-500 font-bold underline decoration-wavy decoration-indigo-300">talking words</span>!
+            </p>
+
+            <!-- Activity Select Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                <!-- Soundboard Mode -->
+                <button onclick="startActivity('soundboard')" class="btn-bounce bg-yellow-400 hover:bg-yellow-300 border-b-8 border-yellow-600 active:border-b-2 active:translate-y-1 text-yellow-950 p-6 rounded-2xl flex flex-col items-center justify-center transition-all duration-150 shadow-md">
+                    <span class="text-5xl mb-2">📢</span>
+                    <span class="font-bold text-lg">Read & Sound</span>
+                    <span class="text-xs opacity-80 mt-1">Listen & Learn!</span>
+                </button>
+                
+                <!-- Senses Matcher Game -->
+                <button onclick="startActivity('matcher')" class="btn-bounce bg-pink-400 hover:bg-pink-300 border-b-8 border-pink-600 active:border-b-2 active:translate-y-1 text-white p-6 rounded-2xl flex flex-col items-center justify-center transition-all duration-150 shadow-md">
+                    <span class="text-5xl mb-2">👁️</span>
+                    <span class="font-bold text-lg">Senses Match</span>
+                    <span class="text-xs opacity-90 mt-1">Connect the Senses!</span>
+                </button>
+
+                <!-- Grammar Space Match -->
+                <button onclick="startActivity('grammar')" class="btn-bounce bg-emerald-400 hover:bg-emerald-300 border-b-8 border-emerald-600 active:border-b-2 active:translate-y-1 text-white p-6 rounded-2xl flex flex-col items-center justify-center transition-all duration-150 shadow-md">
+                    <span class="text-5xl mb-2">🚀</span>
+                    <span class="font-bold text-lg">Grammar Fun</span>
+                    <span class="text-xs opacity-90 mt-1">Pronouns & Sentences!</span>
+                </button>
+            </div>
+
+            <!-- Accent Selection Checker / Voice Settings Panel -->
+            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-4 mt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-left">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">🗣️</span>
+                    <div>
+                        <h4 class="font-bold text-indigo-900 text-sm">British Accent Engine Enabled</h4>
+                        <p class="text-xs text-indigo-700">Will try using a British accent voice automatically!</p>
+                    </div>
+                </div>
+                <button onclick="testVoice()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-4 rounded-full shadow-md hover:shadow-lg transition-all">
+                    Test Accent Sound 🎵
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 2: Learn & Listen Soundboard -->
+        <section id="soundboard-screen" class="w-full hidden space-y-6">
+            <div class="flex justify-between items-center bg-white/80 p-4 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                <button onclick="showScreen('welcome-screen')" class="btn-bounce bg-slate-500 hover:bg-slate-600 text-white font-bold px-4 py-2 rounded-xl text-sm border-b-4 border-slate-700">
+                    ⬅ Go Back
+                </button>
+                <h3 class="title-font text-2xl text-indigo-800">Explore & Say Soundboard</h3>
+                <div class="text-xs bg-indigo-100 text-indigo-800 font-bold px-3 py-1.5 rounded-full">Tap to hear Barnaby speak!</div>
+            </div>
+
+            <!-- Tab Toggles -->
+            <div class="flex justify-center gap-4">
+                <button onclick="toggleSoundboardTab('senses')" id="tab-senses" class="px-6 py-2.5 rounded-full font-bold text-lg shadow-sm border-2 transition-all duration-200 bg-indigo-600 text-white border-indigo-700">
+                    Sensory Words
+                </button>
+                <button onclick="toggleSoundboardTab('pronouns')" id="tab-pronouns" class="px-6 py-2.5 rounded-full font-bold text-lg shadow-sm border-2 transition-all duration-200 bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50">
+                    Pronoun Helpers
+                </button>
+            </div>
+
+            <!-- Senses Container -->
+            <div id="soundboard-senses-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Eye Card -->
+                <div onclick="playSampleWord('Eye to see', 'We use our eye to see beautiful pictures!')" class="group cursor-pointer bg-white hover:bg-pink-50 border-4 border-pink-300 hover:border-pink-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👁️</div>
+                    <h4 class="title-font text-pink-600 text-xl">Eye</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-pink-100/60 rounded-full py-1 mt-2">To See</p>
+                </div>
+                <!-- Nose Card -->
+                <div onclick="playSampleWord('Nose to smell', 'We use our nose to smell lovely flowers!')" class="group cursor-pointer bg-white hover:bg-amber-50 border-4 border-amber-300 hover:border-amber-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👃</div>
+                    <h4 class="title-font text-amber-600 text-xl">Nose</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-amber-100/60 rounded-full py-1 mt-2">To Smell</p>
+                </div>
+                <!-- Ear Card -->
+                <div onclick="playSampleWord('Ear to hear', 'We use our ear to hear music!')" class="group cursor-pointer bg-white hover:bg-blue-50 border-4 border-blue-300 hover:border-blue-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👂</div>
+                    <h4 class="title-font text-blue-600 text-xl">Ear</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-blue-100/60 rounded-full py-1 mt-2">To Hear</p>
+                </div>
+                <!-- Mouth Card -->
+                <div onclick="playSampleWord('Mouth to eat', 'We use our mouth to eat yummy food!')" class="group cursor-pointer bg-white hover:bg-rose-50 border-4 border-rose-300 hover:border-rose-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👄</div>
+                    <h4 class="title-font text-rose-600 text-xl">Mouth</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-rose-100/60 rounded-full py-1 mt-2">To Eat</p>
+                </div>
+                <!-- Hand Card -->
+                <div onclick="playSampleWord('Hand to touch', 'We use our hand to touch fluffy kittens!')" class="group cursor-pointer bg-white hover:bg-emerald-50 border-4 border-emerald-300 hover:border-emerald-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">🖐️</div>
+                    <h4 class="title-font text-emerald-600 text-xl">Hand</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-emerald-100/60 rounded-full py-1 mt-2">To Touch</p>
+                </div>
+                <!-- Foot Card -->
+                <div onclick="playSampleWord('Foot to walk', 'We use our foot to walk on grass!')" class="group cursor-pointer bg-white hover:bg-purple-50 border-4 border-purple-300 hover:border-purple-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👣</div>
+                    <h4 class="title-font text-purple-600 text-xl">Foot</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-purple-100/60 rounded-full py-1 mt-2">To Walk</p>
+                </div>
+                <!-- Tongue Card -->
+                <div onclick="playSampleWord('Tongue to taste', 'We use our tongue to taste yummy sweet ice cream!')" class="group cursor-pointer bg-white hover:bg-teal-50 border-4 border-teal-300 hover:border-teal-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👅</div>
+                    <h4 class="title-font text-teal-600 text-xl">Tongue</h4>
+                    <p class="text-sm font-bold text-slate-700 bg-teal-100/60 rounded-full py-1 mt-2">To Taste (Test)</p>
+                </div>
+            </div>
+
+            <!-- Pronouns Container (Initially hidden) -->
+            <div id="soundboard-pronouns-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 hidden">
+                <!-- I AM -->
+                <div onclick="playSampleWord('I am', 'I am so happy and smart!')" class="group cursor-pointer bg-white hover:bg-indigo-50 border-4 border-indigo-300 hover:border-indigo-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">🙋</div>
+                    <h4 class="title-font text-indigo-600 text-xl">I AM</h4>
+                    <p class="text-xs text-indigo-500 mt-2">Referring to myself!</p>
+                </div>
+                <!-- YOU ARE -->
+                <div onclick="playSampleWord('You are', 'You are my wonderful friend!')" class="group cursor-pointer bg-white hover:bg-pink-50 border-4 border-pink-300 hover:border-pink-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👉</div>
+                    <h4 class="title-font text-pink-600 text-xl">YOU ARE</h4>
+                    <p class="text-xs text-pink-500 mt-2">Talking directly to you!</p>
+                </div>
+                <!-- HE IS -->
+                <div onclick="playSampleWord('He is', 'He is a very energetic boy!')" class="group cursor-pointer bg-white hover:bg-blue-50 border-4 border-blue-300 hover:border-blue-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👦</div>
+                    <h4 class="title-font text-blue-600 text-xl">HE IS</h4>
+                    <p class="text-xs text-blue-500 mt-2">For a boy/man!</p>
+                </div>
+                <!-- SHE IS -->
+                <div onclick="playSampleWord('She is', 'She is reading a magical book!')" class="group cursor-pointer bg-white hover:bg-emerald-50 border-4 border-emerald-300 hover:border-emerald-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👧</div>
+                    <h4 class="title-font text-emerald-600 text-xl">SHE IS</h4>
+                    <p class="text-xs text-emerald-500 mt-2">For a girl/woman!</p>
+                </div>
+                <!-- IT IS -->
+                <div onclick="playSampleWord('It is', 'It is a small playful puppy!')" class="group cursor-pointer bg-white hover:bg-amber-50 border-4 border-amber-300 hover:border-amber-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">🐶</div>
+                    <h4 class="title-font text-amber-600 text-xl">IT IS</h4>
+                    <p class="text-xs text-amber-500 mt-2">For animals & things!</p>
+                </div>
+                <!-- WE ARE -->
+                <div onclick="playSampleWord('We are', 'We are playing super games together!')" class="group cursor-pointer bg-white hover:bg-teal-50 border-4 border-teal-300 hover:border-teal-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">🧑‍🤝‍🧑</div>
+                    <h4 class="title-font text-teal-600 text-xl">WE ARE</h4>
+                    <p class="text-xs text-teal-500 mt-2">Me and other people!</p>
+                </div>
+                <!-- THEY ARE -->
+                <div onclick="playSampleWord('They are', 'They are running in the green field!')" class="group cursor-pointer bg-white hover:bg-purple-50 border-4 border-purple-300 hover:border-purple-500 rounded-3xl p-4 text-center transform transition-all hover:-translate-y-2 shadow-lg duration-200">
+                    <div class="text-5xl md:text-6xl mb-3 group-hover:scale-110 duration-200">👥</div>
+                    <h4 class="title-font text-purple-600 text-xl">THEY ARE</h4>
+                    <p class="text-xs text-purple-500 mt-2">A group of people!</p>
+                </div>
+            </div>
+
+            <!-- Interactive feedback card -->
+            <div id="soundboard-feedback" class="bg-indigo-900 text-white rounded-3xl p-6 text-center max-w-xl mx-auto border-4 border-indigo-700 shadow-xl min-h-[140px] flex flex-col justify-center items-center">
+                <span id="feedback-emoji" class="text-4xl mb-2">🎉</span>
+                <p id="feedback-text" class="text-xl font-bold">Select a word card above to hear its sound!</p>
+                <p id="feedback-desc" class="text-sm opacity-80 mt-1">Ready for British exploration!</p>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 3: Senses Matcher Game -->
+        <section id="matcher-screen" class="w-full hidden space-y-6">
+            <div class="flex justify-between items-center bg-white/80 p-4 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                <button onclick="showScreen('welcome-screen')" class="btn-bounce bg-slate-500 hover:bg-slate-600 text-white font-bold px-4 py-2 rounded-xl text-sm border-b-4 border-slate-700">
+                    ⬅ Go Back
+                </button>
+                <h3 class="title-font text-2xl text-indigo-800">Senses Matching Game</h3>
+                <div class="text-sm font-bold bg-pink-100 text-pink-700 px-3 py-1.5 rounded-full">Match Body to Action!</div>
+            </div>
+
+            <div class="bg-white/90 border-4 border-pink-400 p-6 rounded-3xl shadow-xl max-w-3xl mx-auto">
+                <p class="text-center text-lg text-slate-700 mb-6 font-bold">
+                    👉 Tap a <span class="text-pink-600">Body Part</span>, then tap its correct <span class="text-indigo-600">Action</span> to connect them!
+                </p>
+
+                <div class="grid grid-cols-2 gap-8 md:gap-12">
+                    <!-- Column Left: Body Parts -->
+                    <div class="space-y-4">
+                        <h4 class="title-font text-center text-xl text-pink-500">Body Part</h4>
+                        <div id="match-left-column" class="space-y-3">
+                            <!-- Injected dynamically for variety -->
+                        </div>
+                    </div>
+
+                    <!-- Column Right: Senses -->
+                    <div class="space-y-4">
+                        <h4 class="title-font text-center text-xl text-indigo-500">Sense Action</h4>
+                        <div id="match-right-column" class="space-y-3">
+                            <!-- Injected dynamically for variety -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Progress or Reset -->
+                <div class="mt-8 border-t-2 border-slate-100 pt-6 flex flex-col items-center gap-4">
+                    <p id="matcher-status-text" class="text-center font-bold text-lg text-indigo-900"></p>
+                    <button onclick="initMatcherGame()" class="btn-bounce bg-pink-500 hover:bg-pink-600 text-white font-bold px-6 py-3 rounded-full border-b-4 border-pink-700 text-lg">
+                        🔄 Mix & Play Again!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 4: Grammar / Pronouns Playground -->
+        <section id="grammar-screen" class="w-full hidden space-y-6">
+            <div class="flex justify-between items-center bg-white/80 p-4 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                <button onclick="showScreen('welcome-screen')" class="btn-bounce bg-slate-500 hover:bg-slate-600 text-white font-bold px-4 py-2 rounded-xl text-sm border-b-4 border-slate-700">
+                    ⬅ Go Back
+                </button>
+                <h3 class="title-font text-2xl text-indigo-800">Grammar Space Jump</h3>
+                <div class="text-sm font-bold bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full">Pronoun Fun</div>
+            </div>
+
+            <div class="bg-white/90 border-4 border-emerald-400 p-6 rounded-3xl shadow-xl max-w-2xl mx-auto space-y-6">
+                <!-- Question info / stars indicator -->
+                <div class="flex justify-between items-center text-slate-700 font-bold">
+                    <span>Question <span id="grammar-q-num">1</span> of 5</span>
+                    <span class="text-emerald-600">Star Progress: 🌟🌟🌟</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden">
+                    <div id="grammar-progress-bar" class="bg-emerald-400 h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- Playful Illustration Box -->
+                <div class="bg-indigo-50/50 rounded-2xl p-6 border-2 border-indigo-100 flex flex-col items-center justify-center min-h-[220px]">
+                    <span id="grammar-illustration" class="text-8xl mb-4 animate-bounce-slow"></span>
+                    <h4 id="grammar-sentence-prompt" class="title-font text-2xl md:text-3xl text-indigo-900 text-center tracking-wide leading-relaxed">
+                        <!-- Example: ______ playing a fun game together! -->
+                    </h4>
+                </div>
+
+                <!-- Multiple Choice Grid -->
+                <div>
+                    <p class="text-center font-bold text-slate-600 mb-4">Choose the correct talking word:</p>
+                    <div id="grammar-options-container" class="grid grid-cols-2 gap-4">
+                        <!-- Option buttons injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Next Question Indicator / Barnaby Feedback Area -->
+                <div id="grammar-feedback-container" class="hidden p-4 rounded-2xl text-center font-bold text-lg border-2 flex flex-col items-center gap-3">
+                    <p id="grammar-feedback-message"></p>
+                    <button onclick="nextGrammarQuestion()" class="btn-bounce bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-full border-b-4 border-indigo-800">
+                        Next Question 🚀
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mascot British Commentator Panel at bottom -->
+    <footer class="w-full max-w-5xl mx-auto p-4 mb-4">
+        <div class="bg-indigo-950 border-4 border-indigo-700 text-white rounded-3xl p-4 flex flex-col md:flex-row items-center gap-4 shadow-xl">
+            <!-- Mini Mascot SVG -->
+            <div class="w-16 h-16 bg-white rounded-full flex-shrink-0 flex items-center justify-center shadow-inner relative overflow-hidden">
+                <div class="absolute left-0 w-1/3 h-full bg-slate-800"></div>
+                <div class="absolute right-0 w-1/3 h-full bg-slate-800"></div>
+                <span class="text-3xl z-10">🦡</span>
+            </div>
+            
+            <div class="flex-grow text-center md:text-left">
+                <h5 class="title-font text-yellow-400 text-sm md:text-base">Barnaby the Badger says:</h5>
+                <p id="mascot-comment" class="text-xs md:text-sm text-indigo-100 italic">"Splendid work! Tap my voice check button anytime if you want to hear me talk again! Cheerio!"</p>
+            </div>
+
+            <!-- Accent Checker Voice Sound Wave Trigger -->
+            <button onclick="speakMascotStatement()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-4 rounded-full flex items-center gap-2 border border-indigo-400">
+                <span>🔊 Hear Voice</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Interactive Canvas Particle system for stars and celebrations -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[100]"></canvas>
+
+    <script>
+        // Senses state & mapping
+        const sensesData = [
+            { id: 'eye', name: 'EYE', action: 'TO SEE', emoji: '👁️', explanation: 'Eye is to see!' },
+            { id: 'nose', name: 'NOSE', action: 'TO SMELL', emoji: '👃', explanation: 'Nose is to smell!' },
+            { id: 'ear', name: 'EAR', action: 'TO HEAR', emoji: '👂', explanation: 'Ear is to hear!' },
+            { id: 'mouth', name: 'MOUTH', action: 'TO EAT', emoji: '👄', explanation: 'Mouth is to eat!' },
+            { id: 'hand', name: 'HAND', action: 'TO TOUCH', emoji: '🖐️', explanation: 'Hand is to touch!' },
+            { id: 'foot', name: 'FOOT', action: 'TO WALK', emoji: '👣', explanation: 'Foot is to walk!' },
+            { id: 'tongue', name: 'TONGUE', action: 'TO TASTE', emoji: '👅', explanation: 'Tongue is to taste!' }
+        ];
+
+        // Pronoun Questions Database (1st Grade Level)
+        const pronounQuestions = [
+            {
+                prompt: "______ a cute fluffy dog.",
+                correct: "IT IS",
+                options: ["IT IS", "THEY ARE", "I AM"],
+                illustration: "🐶",
+                voicePrompt: "Blank is a cute fluffy dog.",
+                voiceSuccess: "Marvellous! It is a cute fluffy dog!"
+            },
+            {
+                prompt: "______ wearing a beautiful dress.",
+                correct: "SHE IS",
+                options: ["SHE IS", "HE IS", "YOU ARE"],
+                illustration: "👧👗",
+                voicePrompt: "Blank is wearing a beautiful dress.",
+                voiceSuccess: "Smashing! She is wearing a beautiful dress!"
+            },
+            {
+                prompt: "______ kicking a bright yellow ball.",
+                correct: "HE IS",
+                options: ["HE IS", "SHE IS", "WE ARE"],
+                illustration: "👦⚽",
+                voicePrompt: "Blank is kicking a bright yellow ball.",
+                voiceSuccess: "Top-notch! He is kicking a bright yellow ball!"
+            },
+            {
+                prompt: "Hello! ______ my best friend in the class.",
+                correct: "YOU ARE",
+                options: ["YOU ARE", "THEY ARE", "IT IS"],
+                illustration: "🤝🎒",
+                voicePrompt: "Hello! Blank are my best friend.",
+                voiceSuccess: "Spot on! You are my best friend!"
+            },
+            {
+                prompt: "______ so happy because I got a shiny star!",
+                correct: "I AM",
+                options: ["I AM", "THEY ARE", "HE IS"],
+                illustration: "🙋⭐",
+                voicePrompt: "Blank am so happy because I got a star!",
+                voiceSuccess: "Superb! I am so happy!"
+            },
+            {
+                prompt: "Look at them! ______ building a giant castle.",
+                correct: "THEY ARE",
+                options: ["THEY ARE", "WE ARE", "SHE IS"],
+                illustration: "🏰👷",
+                voicePrompt: "Look at them! Blank are building a giant castle.",
+                voiceSuccess: "Brilliant! They are building a giant castle!"
+            },
+            {
+                prompt: "You and I... ______ a super adventure team!",
+                correct: "WE ARE",
+                options: ["WE ARE", "HE IS", "YOU ARE"],
+                illustration: "🧑‍🤝‍🧑🚀",
+                voicePrompt: "You and I. Blank are a super adventure team!",
+                voiceSuccess: "Fantastic! We are a super adventure team!"
+            }
+        ];
+
+        // Speech Engine Config
+        let stars = 0;
+        let selectedVoice = null;
+
+        // Try to set up standard UK Accent as default
+        function initVoices() {
+            if ('speechSynthesis' in window) {
+                // Trigger empty voices query to load on Google Chrome/Safari
+                window.speechSynthesis.getVoices();
+                
+                window.speechSynthesis.onvoiceschanged = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    // Prefer British English accents (GB, UK, English United Kingdom)
+                    const ukVoice = voices.find(v => 
+                        v.lang.toLowerCase().includes('en-gb') || 
+                        v.name.toLowerCase().includes('united kingdom') ||
+                        v.name.toLowerCase().includes('british') ||
+                        v.lang.toLowerCase().includes('en-uk')
+                    );
+                    
+                    if (ukVoice) {
+                        selectedVoice = ukVoice;
+                    } else {
+                        // Fallback to general English
+                        selectedVoice = voices.find(v => v.lang.startsWith('en'));
+                    }
+                };
+            }
+        }
+
+        // Universal speech function that guarantees a British accent if supported by device browser
+        function speakBarnaby(text) {
+            if ('speechSynthesis' in window) {
+                // Instantly cancel previous utterances to avoid speech piling up
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                // Slow speech down slightly for children's listening comprehension
+                utterance.rate = 0.85; 
+                utterance.pitch = 1.15; // friendly, upbeat high-pitched badger voice
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function testVoice() {
+            const praises = [
+                "Jolly good show! Barnaby's British accent engine is warmed up and fully ready!",
+                "Hello there! I am Barnaby the Badger. What a lovely day for some matches!",
+                "Splendid! Your audio setup sounds absolutely fantastic!"
+            ];
+            const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+            speakBarnaby(randomPraise);
+            updateMascotText(randomPraise);
+        }
+
+        function speakMascotStatement() {
+            const element = document.getElementById('mascot-comment');
+            speakBarnaby(element.textContent);
+        }
+
+        function updateMascotText(text) {
+            document.getElementById('mascot-comment').textContent = `"${text}"`;
+        }
+
+
+        function showScreen(screenId) {
+            // Hide all sections
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('soundboard-screen').classList.add('hidden');
+            document.getElementById('matcher-screen').classList.add('hidden');
+            document.getElementById('grammar-screen').classList.add('hidden');
+
+            // Show target section
+            document.getElementById(screenId).classList.remove('hidden');
+
+            // Speak greeting based on screen
+            if (screenId === 'welcome-screen') {
+                updateMascotText("Welcome back, friend! Select an adventure above to win shiny stars!");
+            }
+        }
+
+        function startActivity(activity) {
+            if (activity === 'soundboard') {
+                showScreen('soundboard-screen');
+                speakBarnaby("Welcome to the Soundboard explorer! Click on any colorful card to hear how we say it.");
+                updateMascotText("Splendid! Try clicking on the cards to explore actions and words.");
+            } else if (activity === 'matcher') {
+                showScreen('matcher-screen');
+                initMatcherGame();
+                speakBarnaby("Let's play the senses matching game! Match each body part directly to what it does.");
+                updateMascotText("Connect the body parts to the correct action block. Jolly good fun!");
+            } else if (activity === 'grammar') {
+                showScreen('grammar-screen');
+                initGrammarGame();
+                speakBarnaby("Time for Grammar Space Jump! Let's complete sentences with pronouns!");
+                updateMascotText("Select the correct pronoun phrase for each picture!");
+            }
+        }
+
+
+        function toggleSoundboardTab(tabName) {
+            const btnSenses = document.getElementById('tab-senses');
+            const btnPronouns = document.getElementById('tab-pronouns');
+            const gridSenses = document.getElementById('soundboard-senses-grid');
+            const gridPronouns = document.getElementById('soundboard-pronouns-grid');
+
+            if (tabName === 'senses') {
+                btnSenses.className = "px-6 py-2.5 rounded-full font-bold text-lg shadow-sm border-2 transition-all duration-200 bg-indigo-600 text-white border-indigo-700";
+                btnPronouns.className = "px-6 py-2.5 rounded-full font-bold text-lg shadow-sm border-2 transition-all duration-200 bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50";
+                gridSenses.classList.remove('hidden');
+                gridPronouns.classList.add('hidden');
+                speakBarnaby("Showing our lovely senses!");
+            } else {
+                btnSenses.className = "px-6 py-2.5 rounded-full font-bold text-lg shadow-sm border-2 transition-all duration-200 bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50";
+                btnPronouns.className = "px-6 py-2.5 rounded-full font-bold text-lg shadow-sm border-2 transition-all duration-200 bg-indigo-600 text-white border-indigo-700";
+                gridSenses.classList.add('hidden');
+                gridPronouns.classList.remove('hidden');
+                speakBarnaby("Showing talking pronouns!");
+            }
+        }
+
+        function playSampleWord(title, sentence) {
+            speakBarnaby(`${title}... ${sentence}`);
+            
+            // Update the display text of the board visually
+            document.getElementById('feedback-emoji').textContent = "📢";
+            document.getElementById('feedback-text').innerHTML = `You heard: <span class="text-yellow-400 font-extrabold uppercase">${title}</span>`;
+            document.getElementById('feedback-desc').textContent = sentence;
+
+            // Trigger minor bouncy effect on feedback box
+            const fBox = document.getElementById('soundboard-feedback');
+            fBox.classList.add('scale-105');
+            setTimeout(() => fBox.classList.remove('scale-105'), 200);
+        }
+
+
+        let activeSelectedLeft = null; // Stores object representation
+        let activeSelectedRight = null;
+        let matchedPairsCount = 0;
+
+        function initMatcherGame() {
+            activeSelectedLeft = null;
+            activeSelectedRight = null;
+            matchedPairsCount = 0;
+            document.getElementById('matcher-status-text').textContent = "Pick any card on the left to start!";
+
+            // Shuffle both datasets independently for kids matching variety
+            const leftShuffled = [...sensesData].sort(() => Math.random() - 0.5);
+            const rightShuffled = [...sensesData].sort(() => Math.random() - 0.5);
+
+            const leftCol = document.getElementById('match-left-column');
+            const rightCol = document.getElementById('match-right-column');
+
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            // Inject Left Cards (Body Parts)
+            leftShuffled.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `match-left-${item.id}`;
+                btn.className = "w-full bg-white hover:bg-pink-50 border-4 border-pink-300 p-3 rounded-2xl flex items-center justify-between text-left transition-all hover:scale-[1.02] active:scale-[0.98]";
+                btn.innerHTML = `
+                    <span class="text-2xl">${item.emoji}</span>
+                    <span class="font-extrabold text-pink-700 text-sm md:text-base">${item.name}</span>
+                    <span class="text-pink-300">⬤</span>
+                `;
+                btn.onclick = () => selectLeftMatch(item);
+                leftCol.appendChild(btn);
+            });
+
+            // Inject Right Cards (Sensory Actions)
+            rightShuffled.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `match-right-${item.id}`;
+                btn.className = "w-full bg-white hover:bg-indigo-50 border-4 border-indigo-200 p-3 rounded-2xl flex items-center justify-between text-left transition-all hover:scale-[1.02] active:scale-[0.98]";
+                btn.innerHTML = `
+                    <span class="text-indigo-300">⬤</span>
+                    <span class="font-extrabold text-indigo-700 text-sm md:text-base">${item.action}</span>
+                    <span class="text-xl">👉</span>
+                `;
+                btn.onclick = () => selectRightMatch(item);
+                rightCol.appendChild(btn);
+            });
+        }
+
+        function selectLeftMatch(item) {
+            // Cancel current select style of old left
+            if (activeSelectedLeft) {
+                const prevBtn = document.getElementById(`match-left-${activeSelectedLeft.id}`);
+                if (prevBtn) prevBtn.className = prevBtn.className.replace('border-pink-600 bg-pink-100', 'border-pink-300 bg-white');
+            }
+
+            activeSelectedLeft = item;
+            const currentBtn = document.getElementById(`match-left-${item.id}`);
+            currentBtn.className = currentBtn.className.replace('border-pink-300 bg-white', 'border-pink-600 bg-pink-100');
+
+            speakBarnaby(item.name);
+            checkMatchingState();
+        }
+
+        function selectRightMatch(item) {
+            // Cancel current select style of old right
+            if (activeSelectedRight) {
+                const prevBtn = document.getElementById(`match-right-${activeSelectedRight.id}`);
+                if (prevBtn) prevBtn.className = prevBtn.className.replace('border-indigo-600 bg-indigo-100', 'border-indigo-200 bg-white');
+            }
+
+            activeSelectedRight = item;
+            const currentBtn = document.getElementById(`match-right-${item.id}`);
+            currentBtn.className = currentBtn.className.replace('border-indigo-200 bg-white', 'border-indigo-600 bg-indigo-100');
+
+            speakBarnaby(item.action);
+            checkMatchingState();
+        }
+
+        function checkMatchingState() {
+            if (!activeSelectedLeft || !activeSelectedRight) return;
+
+            const leftBtn = document.getElementById(`match-left-${activeSelectedLeft.id}`);
+            const rightBtn = document.getElementById(`match-right-${activeSelectedRight.id}`);
+
+            if (activeSelectedLeft.id === activeSelectedRight.id) {
+                // Success! Match verified
+                speakBarnaby(`Well done! ${activeSelectedLeft.explanation}`);
+                document.getElementById('matcher-status-text').innerHTML = `🎉 Correct! <span class="text-pink-600 font-bold">${activeSelectedLeft.name}</span> is <span class="text-indigo-600 font-bold">${activeSelectedLeft.action}</span>!`;
+                
+                // Style Matched pair components to disable them beautifully
+                leftBtn.className = "w-full bg-emerald-100 border-4 border-emerald-500 p-3 rounded-2xl flex items-center justify-between text-left opacity-60 cursor-not-allowed pointer-events-none";
+                rightBtn.className = "w-full bg-emerald-100 border-4 border-emerald-500 p-3 rounded-2xl flex items-center justify-between text-left opacity-60 cursor-not-allowed pointer-events-none";
+
+                leftBtn.innerHTML = `
+                    <span class="text-2xl">${activeSelectedLeft.emoji}</span>
+                    <span class="font-extrabold text-emerald-700">${activeSelectedLeft.name}</span>
+                    <span class="text-emerald-500">✔</span>
+                `;
+                rightBtn.innerHTML = `
+                    <span class="text-emerald-500">✔</span>
+                    <span class="font-extrabold text-emerald-700">${activeSelectedRight.action}</span>
+                    <span class="text-xl">🎉</span>
+                `;
+
+                // Add stars and animate confetti
+                awardStars(5);
+                triggerConfettiBatch();
+
+                matchedPairsCount++;
+                activeSelectedLeft = null;
+                activeSelectedRight = null;
+
+                if (matchedPairsCount === sensesData.length) {
+                    setTimeout(() => {
+                        speakBarnaby("Brilliant! You matched all our senses successfully! You are a superstar!");
+                        document.getElementById('matcher-status-text').innerHTML = "🌟 ABSOLUTELY BRILLIANT! You finished the game!";
+                        triggerGrandConfetti();
+                    }, 800);
+                }
+            } else {
+                // Wrong Match Attempt
+                speakBarnaby("Oops! Try again, friend!");
+                document.getElementById('matcher-status-text').innerHTML = `❌ Try another action for <span class="text-pink-600 font-bold">${activeSelectedLeft.name}</span>!`;
+
+                // Flash Red on cards dynamically
+                leftBtn.classList.add('border-red-500', 'bg-red-50');
+                rightBtn.classList.add('border-red-500', 'bg-red-50');
+
+                setTimeout(() => {
+                    leftBtn.classList.remove('border-red-500', 'bg-red-50');
+                    rightBtn.classList.remove('border-red-500', 'bg-red-50');
+                }, 500);
+
+                // Deselect current choice helpers
+                activeSelectedRight = null;
+            }
+        }
+
+
+        let grammarScore = 0;
+        let activeQuestionIndex = 0;
+        let shuffledQuestions = [];
+
+        function initGrammarGame() {
+            grammarScore = 0;
+            activeQuestionIndex = 0;
+            // Shuffle subset of questions
+            shuffledQuestions = [...pronounQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+            displayGrammarQuestion();
+        }
+
+        function displayGrammarQuestion() {
+            // Hide next button, clear old values
+            document.getElementById('grammar-feedback-container').classList.add('hidden');
+            
+            const question = shuffledQuestions[activeQuestionIndex];
+            
+            // Render text indices
+            document.getElementById('grammar-q-num').textContent = activeQuestionIndex + 1;
+            document.getElementById('grammar-progress-bar').style.width = `${(activeQuestionIndex / 5) * 100}%`;
+            
+            // Render illustration and prompts
+            document.getElementById('grammar-illustration').textContent = question.illustration;
+            document.getElementById('grammar-sentence-prompt').innerHTML = question.prompt.replace("______", `<span class="bg-yellow-200 border-b-4 border-yellow-500 px-4 py-1 rounded text-indigo-900 font-extrabold animate-pulse">______</span>`);
+
+            // Inject option button structures
+            const optionsBox = document.getElementById('grammar-options-container');
+            optionsBox.innerHTML = '';
+
+            question.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "btn-bounce bg-white hover:bg-emerald-50 text-indigo-950 font-bold p-4 text-xl rounded-2xl border-4 border-indigo-300 hover:border-indigo-500 transition-all shadow-md active:translate-y-1";
+                btn.textContent = opt;
+                btn.onclick = () => submitGrammarAnswer(opt, btn);
+                optionsBox.appendChild(btn);
+            });
+
+            // Read standard prompt question out loud in British accent
+            speakBarnaby(`Fill in the blank space. ${question.voicePrompt}`);
+        }
+
+        function submitGrammarAnswer(selectedAnswer, buttonElement) {
+            const question = shuffledQuestions[activeQuestionIndex];
+            const optionsBox = document.getElementById('grammar-options-container');
+
+            // Prevent double-clicking options
+            Array.from(optionsBox.children).forEach(btn => btn.setAttribute('disabled', 'true'));
+
+            const feedbackContainer = document.getElementById('grammar-feedback-container');
+            const feedbackMessage = document.getElementById('grammar-feedback-message');
+
+            feedbackContainer.classList.remove('hidden');
+
+            if (selectedAnswer === question.correct) {
+                // Correct Choice
+                grammarScore++;
+                buttonElement.className = "bg-emerald-100 text-emerald-800 font-bold p-4 text-xl rounded-2xl border-4 border-emerald-500 shadow-inner";
+                feedbackContainer.className = "p-4 rounded-2xl text-center font-bold text-lg border-4 bg-emerald-50 border-emerald-400 text-emerald-800 flex flex-col items-center gap-3";
+                feedbackMessage.innerHTML = `🎉 Spot on! <span class="underline decoration-wavy text-indigo-900">${question.correct}</span> fits the sentence perfectly!`;
+                
+                awardStars(10);
+                triggerConfettiBatch();
+                speakBarnaby(question.voiceSuccess);
+            } else {
+                // Incorrect Choice
+                buttonElement.className = "bg-red-100 text-red-800 font-bold p-4 text-xl rounded-2xl border-4 border-red-500 shadow-inner animate-shake";
+                feedbackContainer.className = "p-4 rounded-2xl text-center font-bold text-lg border-4 bg-red-50 border-red-400 text-red-800 flex flex-col items-center gap-3";
+                feedbackMessage.innerHTML = `🌟 Let's learn! The correct pronoun is <span class="underline decoration-wavy text-indigo-900 font-bold">${question.correct}</span>. Try the next one!`;
+                
+                speakBarnaby(`No worries, explorer! It is ${question.correct}. Let's learn together!`);
+            }
+        }
+
+        function nextGrammarQuestion() {
+            activeQuestionIndex++;
+            if (activeQuestionIndex < 5) {
+                displayGrammarQuestion();
+            } else {
+                // Completed Game Screen feedback
+                document.getElementById('grammar-progress-bar').style.width = "100%";
+                
+                const finalPhrase = `Fantastic! You scored ${grammarScore} out of 5! That is truly marvellous!`;
+                speakBarnaby(finalPhrase);
+
+                const container = document.getElementById('grammar-options-container');
+                container.innerHTML = '';
+                
+                document.getElementById('grammar-sentence-prompt').innerHTML = `🇬🇧 Splash-tastic Space Score: <span class="text-indigo-600">${grammarScore} / 5</span>`;
+                document.getElementById('grammar-illustration').textContent = "🏆";
+
+                const feedbackContainer = document.getElementById('grammar-feedback-container');
+                feedbackContainer.className = "p-6 rounded-2xl text-center font-bold text-lg border-4 bg-indigo-50 border-indigo-400 text-indigo-900 flex flex-col items-center gap-4";
+                
+                feedbackContainer.innerHTML = `
+                    <p class="text-xl">🏆 Spectacular Adventure Completed! You scored ${grammarScore}/5!</p>
+                    <button onclick="initGrammarGame()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-full border-b-4 border-emerald-700 text-lg">
+                        🔄 Play Again!
+                    </button>
+                `;
+                triggerGrandConfetti();
+            }
+        }
+
+
+        function awardStars(count) {
+            stars += count;
+            document.getElementById('star-count').textContent = stars;
+            const starCounter = document.getElementById('star-count').parentElement;
+            
+            // Bump animations
+            starCounter.classList.add('scale-110', 'bg-yellow-300');
+            setTimeout(() => {
+                starCounter.classList.remove('scale-110', 'bg-yellow-300');
+            }, 300);
+        }
+
+
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let confettiAnimationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 8 + 6;
+                this.speedX = Math.random() * 6 - 3;
+                this.speedY = Math.random() * -10 - 5;
+                this.gravity = 0.4;
+                this.color = color;
+                this.angle = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 5 - 2.5;
+                this.alpha = 1;
+            }
+
+            update() {
+                this.speedY += this.gravity;
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.angle += this.rotationSpeed;
+                this.alpha -= 0.012;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.angle * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function triggerConfettiBatch() {
+            const colors = ['#f43f5e', '#ec4899', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+            const startX = Math.random() * (canvas.width * 0.6) + (canvas.width * 0.2);
+            const startY = canvas.height * 0.8;
+
+            for (let i = 0; i < 40; i++) {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(startX, startY, randomColor));
+            }
+
+            if (!confettiAnimationId) {
+                animateConfetti();
+            }
+        }
+
+        function triggerGrandConfetti() {
+            const colors = ['#f43f5e', '#ec4899', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+            for (let burst = 0; burst < 3; burst++) {
+                setTimeout(() => {
+                    const startX = (canvas.width / 4) * (burst + 1);
+                    const startY = canvas.height * 0.7;
+                    for (let i = 0; i < 35; i++) {
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        particles.push(new Particle(startX, startY, randomColor));
+                    }
+                }, burst * 250);
+            }
+
+            if (!confettiAnimationId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.alpha > 0);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            if (particles.length > 0) {
+                confettiAnimationId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimationId = null;
+            }
+        }
+
+
+        window.onload = function() {
+            initVoices();
+            // Start default greeting speaking on a small user click trigger 
+            // to satisfy browser privacy speech guidelines
+            setTimeout(() => {
+                speakBarnaby("Pip pip! Hello! I'm Barnaby the Badger! Let's choose an adventure below to explore together!");
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
